@@ -29,18 +29,18 @@ Via Elixir binding for fprof
 
 It is also possible to monitor only select processes.
 ```elixir
-#If the procs option is not included all processes spawned by self() includeing itself will be profiled  
-#till the trace(:stop)
+#If the procs option is not included all processes spawned by self() including  
+#itself will be profiled till trace(:stop)
 :fprof.trace([:start,{procs: [pidList]}])
 #Insert Code to perform operations.
 :fprof.trace(:stop)
 :fprof.profile()
 :fprof.analyse(opts)
-For Example to profile the Process messaging benchmarks with fprof one can either 
+
 ```elixir
 
+For Example to profile the Process messaging benchmarks with fprof one can either use
 
-For example 
 ```shell
 mix profile.fprof --caller --details -e SB.runner\(10,\"a\"\)
 ```
@@ -56,7 +56,24 @@ end
 :fprof.analyse([totals: true, details: true ])
 ```
 
+###eprof  
 eprof provides time information of each function used in the program. No call graph is produced, but eprof has considerable less impact on the program it profiles.
+
+Usage:  
+On can use ExProf which is an Elixir wrapper around eprof.
+
+```elixir
+defmodule Mix.Tasks.Profile do
+  @shortdoc "Profile using ExProf"
+  use Mix.Task
+  import ExProf.Macro
+
+  def run(_) do
+    profile do: SB.runner(10,"a")
+  end
+
+end
+```
 
 If the program is too large to be profiled by fprof or eprof, the cover and cprof tools can be used to locate code parts that are to be more thoroughly profiled using fprof or eprof.
 cover provides execution counts per line per process, with less overhead than fprof. Execution counts can, with some caution, be used to locate potential performance bottlenecks.
