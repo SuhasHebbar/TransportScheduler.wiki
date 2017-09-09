@@ -37,7 +37,7 @@ It is also possible to monitor only select processes.
 :fprof.profile()
 :fprof.analyse(opts)
 
-```elixir
+```
 
 For Example to profile the Process messaging benchmarks with fprof one can either use
 
