@@ -44,6 +44,7 @@ For Example to profile the Process messaging benchmarks with fprof one can eithe
 ```shell
 mix profile.fprof --caller --details -e SB.runner\(10,\"a\"\)
 ```
+
 or  
 
 ```elixir
@@ -56,7 +57,7 @@ end
 :fprof.analyse([totals: true, details: true ])
 ```
 
-###eprof  
+### eprof  
 eprof provides time information of each function used in the program. No call graph is produced, but eprof has considerable less impact on the program it profiles.
 
 Usage:  
