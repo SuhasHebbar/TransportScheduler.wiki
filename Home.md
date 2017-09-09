@@ -26,13 +26,26 @@ Via Elixir binding for fprof
 :fprof.profile()
 :fprof.analyse(opts)
 ```
-For Example to profile the Process messaging benchmarks
-Using profile.fprof  
-```shell
-mix profile.fprof -e SB.runner\(10,\"a\"\)
-```
 
-Using :fprof
+It is also possible to monitor only select processes.
+```elixir
+#If the procs option is not included all processes spawned by self() includeing itself will be profiled  
+#till the trace(:stop)
+:fprof.trace([:start,{procs: [pidList]}])
+#Insert Code to perform operations.
+:fprof.trace(:stop)
+:fprof.profile()
+:fprof.analyse(opts)
+For Example to profile the Process messaging benchmarks with fprof one can either 
+```elixir
+
+
+For example 
+```shell
+mix profile.fprof --caller --details -e SB.runner\(10,\"a\"\)
+```
+or  
+
 ```elixir
 def run_profile do
     SB.runner(10,"a")
