@@ -1,4 +1,4 @@
-Elixir Application Profiling
+# Elixir Application Profiling
 Through Erlang bindings many of Erlang's profiling tools can be used in elixir applications to find bottlenecks.
 
 | Tool | Results | Size of Result | Effects on Program Execution Time | Records Number of Calls | Records Execution Time | Records Called by | Records Garbage Collection |
@@ -8,21 +8,40 @@ Through Erlang bindings many of Erlang's profiling tools can be used in elixir a
 |cover | Per module to screen/file | Small | Moderate slowdown | Yes, per line | No | No | No |
 |cprof | Per module to caller | Small | Small slowdown | Yes | No | No | No |
 
-fprof  
+### fprof  
 fprof provides the most detailed information about where the program time is spent, but it significantly slows down the program it profiles. fprof measures the execution time for each function, both own time, that is, how much time a function has used for its own execution, and accumulated time, that is, including called functions. The values are displayed per process. You also get to know how many times each function has been called.
 
-Usage:
+Usage:  
 Via Elixir wrapper for fprof
 
 To submit a script of a module function for profiling:
-
-mix profile.fprof -e ModuleName.FunctionName\(parameters..\)
-mix profile.fprof ScriptName arg1 arg2 arg3
+```shell
+$ mix profile.fprof -e ModuleName.FunctionName\(parameters..\)  
+$ mix profile.fprof ScriptName arg1 arg2 arg3
+```
 
 Via Elixir binding for fprof
+```elixir
 :fprof.apply(&function_to_be_profiled/number_of_function_parameters, [])
 :fprof.profile()
-:fprof.analyse()
+:fprof.analyse(opts)
+```
+For Example to profile the Process messaging benchmarks
+Using profile.fprof  
+```shell
+mix profile.fprof -e SB.runner\(10,\"a\"\)
+```
+
+Using :fprof
+```elixir
+def run_profile do
+    SB.runner(10,"a")
+end
+
+:fprof.apply(&run_profile/0, [])
+:fprof.profile()
+:fprof.analyse([totals: true, details: true ])
+```
 
 eprof provides time information of each function used in the program. No call graph is produced, but eprof has considerable less impact on the program it profiles.
 
