@@ -130,7 +130,7 @@ perl -pi -e 's#lists:\w+/.;##g' stacks.out
 perl -pi -e 's#/\d+;#;#g' stacks.out
 perl -pi -e 's#io_lib_pretty:[^;]+;##g' stacks.out
 cat stacks.out | sort -k1 | flamegraph.pl --width=1430 > FlameGraphProfile.svg
-```shell
+```
 
 Note: flamegraph.pl is available at https://github.com/proger/eflame
 
