@@ -87,36 +87,36 @@ Usage : Needs to be included.
 # FlameGraphs for profiling
 Add the dependency to mix.exs in the project root
 
-'''elixir
+```elixir
 { :eflame, ~r/.*/, git: "https://github.com/proger/eflame.git", compile: "rebar compile"}
-'''
+```
 
 If rebar is not installed
 
-'''shell
+```shell
 sudo apt install rebar
-'''
+```
 
 Get the dependency with
-'''shell
+```shell
 mix deps.get
-'''
+```
 
 To use eflame to get the flame graph follow the steps given below.
 1. 
-'''elixir
+```elixir
 :eflame.apply(&function_to_be_profiled/number_of_function_parameters, [])
-'''
+```
 
 For example:
 
-'''elixir 
+```elixir 
 def run_profile do
     SB.runner(10,"a")
 end
 
 :eflame.apply(&run_profile/0,[])
-'''
+```
 
 2.
 
