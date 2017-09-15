@@ -42,7 +42,7 @@ It is also possible to monitor only select processes.
 For Example to profile the Process messaging benchmarks with fprof one can either use
 
 ```shell
-mix profile.fprof --caller --details -e SB.runner\(10,\"a\"\)
+mix profile.fprof -e SB.runner\(10,\"a\"\)
 ```
 
 or  
@@ -57,11 +57,21 @@ end
 :fprof.analyse([totals: true, details: true ])
 ```
 
+Note:Output of the Example has not been included due to high size (exceeds hundred lines).
+Extra filtering (parser) will be needed to filter out erlang specific function calls from the generated profile.
+
 ### eprof  
 eprof provides time information of each function used in the program. No call graph is produced, but eprof has considerable less impact on the program it profiles.
 
 Usage:  
 On can use ExProf which is an Elixir wrapper around eprof.
+
+Add the dependency to mix.exs
+```elixir
+{:exprof, "~> 0.2.0"},
+```
+
+Then define a mix task
 
 ```elixir
 defmodule Mix.Tasks.Profile do
@@ -76,13 +86,17 @@ defmodule Mix.Tasks.Profile do
 end
 ```
 
+The benchmark can be obtained with mix profile.
+
+Note: Again erlang specific functions are also included in the profile hence will need to parsed out to obtain a cleaner elixir specific output.
+
+# cprof and cover (Needs to be expanded upon)
 If the program is too large to be profiled by fprof or eprof, the cover and cprof tools can be used to locate code parts that are to be more thoroughly profiled using fprof or eprof. 
 
 cover provides execution counts per line per process, with less overhead than fprof. Execution counts can, with some caution, be used to locate potential performance bottlenecks.
 
 cprof is the most lightweight tool, but it only provides execution counts on a function basis (for all processes, not per process)
 
-Usage : Needs to be included.
 
 # FlameGraphs for profiling
 Add the dependency to mix.exs in the project root
