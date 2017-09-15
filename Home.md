@@ -102,8 +102,8 @@ Get the dependency with
 mix deps.get
 ```
 
-To use eflame to get the flame graph follow the steps given below.
-1. 
+To use eflame to get the flame graph follow the steps given below.  
+1. Generating stacks.out
 ```elixir
 :eflame.apply(&function_to_be_profiled/number_of_function_parameters, [])
 ```
@@ -118,12 +118,28 @@ end
 :eflame.apply(&run_profile/0,[])
 ```
 
-2.
+2. Generating the Flame graph (FlameGraphProfile.svg)
+```shell
+cat stacks.out | sort | uniq -c | sort -n -k1 | sort -k2 | awk '{print $2, "", $1}' > stacks.out
+perl -pi -e 's#eflame:apply/5;rebar_core:process_commands/2;##' stacks.out
+perl -pi -e 's#rebar_core:execute/.;##g' stacks.out
+perl -pi -e 's#rebar_core:process_dir.?/.;##g' stacks.out
+perl -pi -e 's#rebar_core:process_each/.;##g' stacks.out
+perl -pi -e 's#rebar_core:run_modules\w*/.;##g' stacks.out
+perl -pi -e 's#lists:\w+/.;##g' stacks.out
+perl -pi -e 's#/\d+;#;#g' stacks.out
+perl -pi -e 's#io_lib_pretty:[^;]+;##g' stacks.out
+cat stacks.out | sort -k1 | flamegraph.pl --width=1430 > FlameGraphProfile.svg
+```shell
+
+Note: flamegraph.pl is available at https://github.com/proger/eflame
+
+To view the generated FlameGraph open FlameGraphProfile.svg
 
 
 
 # Other Profiling tools (Usage in the project yet to be explored and explained)
-benchfella
+benchfella  
 observer_cli
 
 
