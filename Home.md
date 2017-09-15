@@ -134,9 +134,7 @@ cat stacks.out | sort -k1 | flamegraph.pl --width=1430 > FlameGraphProfile.svg
 
 Note: flamegraph.pl is available at https://github.com/proger/eflame
 
-To view the generated FlameGraph open FlameGraphProfile.svg
-
-
+To view the generated FlameGraph open FlameGraphProfile.svg  
 
 # Other Profiling tools (Usage in the project yet to be explored and explained)
 benchfella  
