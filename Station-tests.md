@@ -2,14 +2,14 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
 
 4. Receive a itinerary search query
 
-#Arrange:   
+# Arrange:   
 Create a station process with the required station state and define the mocked modules 
   
-##Act:  
+# Act:  
 Send a query to the station process.  
   
-### Assert:  
+# Assert:  
 Assert that the mocked functional calls are invoked. (The mock function sends a message to test process on invocation)  
   
-###Tear down:  
+# Tear down:  
 Kill The Station process
