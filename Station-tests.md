@@ -56,7 +56,7 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
   
 **Tear down:** Kill The Station and Mock neighbour station process.
 
-# 8. Does not forward incorrect queries
+# 10. Does not forward incorrect queries
 **Arrange:** Create a station process with the required station states and define the mocked modules 
   
 **Act:** Send a terminal partially processed query (eg: query is sent to the destination station) to the station process.  
