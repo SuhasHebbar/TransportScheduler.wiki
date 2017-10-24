@@ -202,6 +202,47 @@ Finished in 3.15 seconds
 hello list      500000   5.14 µs/op
 ```
 
+Each time `mix bench` is invoked a snapshot of that run is stored by benchfella. `mix bench.cmp` can be used to compare the performance of the tests  between any two snapshots ( by default the last two snapshots are taken ).
+
+
+```sh
+# Run 'mix bench' one more time.
+# Each run automatically saves a snapshot in bench/snapshots.
+$ mix bench
+...
+
+# 'mix bench.cmp' will read the two latest snapshots by default.
+# You could also pass the snapshot files to compare as arguments.
+$ mix bench.cmp -d percent
+bench/snapshots/2015-03-26_01-17-17.snapshot vs
+bench/snapshots/2015-03-26_01-19-30.snapshot
+
+## ListBench
+reverse list              -10.32%
+
+## StringBench
+reverse string dynamic    +2.26%
+reverse string            +3.33%
+```
+
+Benchfella also has the capability to generate graphs to compare the run times between multiple snapshots.
+
+```sh
+# run the benchmarks twice
+$ mix bench
+...
+$ mix bench
+...
+
+# 'mix bench.graph' works similarly to 'mix bench.cmp' except it can display
+# all given snapshots on one graph.
+$ mix bench.graph
+Wrote bench/graphs/index.html
+
+$ open bench/graphs/index.html
+```
+
+
 It also offers functionality similar to the ExUnit `setup all/0` and `setup/0` for any operations to be run before the tests.
 for more information on the usage refer [https://github.com/alco/benchfella](https://github.com/alco/benchfella)
 
