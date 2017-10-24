@@ -157,7 +157,7 @@ observer_cli
 
 
 ### Benchfella
-Benchfella is a profiling tool that can be used to find the time taken for the code snippets to run. The submitted code snippet is run for a huge number of iterations ( default 500000 ) and the average time taken for the code snippet is given in the output. The syntax to use this tool is quite similiar to the ExUnit test syntax as it can be seen below.
+Benchfella is a profiling tool that can be used to find the time taken for the code snippets to run. The submitted code snippet is run for a huge number of iterations ( default 500000 ) and the average time taken for the code snippet is given in the output. The syntax to use this tool is quite similar to the ExUnit test syntax as it can be seen below.
 
 To use it first it must be added as a dependency
 
@@ -200,6 +200,10 @@ Finished in 3.15 seconds
 
 ## BasicBench
 hello list      500000   5.14 µs/op
+```
+
+It also offers functionality similar to the ExUnit `setup all/0` and `setup/0` for any operations to be run before the tests.
+for more information on the usage refer [https://github.com/alco/benchfella](https://github.com/alco/benchfella)
 
 
 
