@@ -156,3 +156,52 @@ observer_cli
 
 
 
+### Benchfella
+Benchfella is a profiling tool that can be used to find the time taken for the code snippets to run. The submitted code snippet is run for a huge number of iterations ( default 500000 ) and the average time taken for the code snippet is given in the output. The syntax to use this tool is quite similiar to the ExUnit test syntax as it can be seen below.
+
+To use it first it must be added as a dependency
+
+```elixir
+# in your mix.exs
+
+defp deps do
+  [{:benchfella, "~> 0.3.0"}]
+end
+```
+
+All the profile tests are all put into a directory named bench in the root level of the mix project. Their names should match the pattern *_bench.exs.
+
+For example
+
+```elixir
+# bench/basic_bench.exs
+defmodule BasicBench do
+  use Benchfella
+
+  @list Enum.to_list(1..1000)
+
+  bench "hello list" do
+    Enum.reverse @list
+  end
+end
+```
+
+The benchmarks are run using ```mix bench``` giving the below output.
+
+```sh
+$ mix bench
+Settings:
+  duration:      1.0 s
+
+## BasicBench
+[13:23:58] 0/1: hello list
+
+Finished in 3.15 seconds
+
+## BasicBench
+hello list      500000   5.14 µs/op
+
+
+
+
+
