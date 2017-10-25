@@ -270,7 +270,36 @@ To define a mock based on a behaviour say TS.Registry
 Mox.defmock(MockRegistry, for: TS.Registry)
 ```
 
+It is recommended that the definition of a Mock is done either in ```test_helper.exs``` or the ```setup_all/0``` block of the tests.
+
+To use the Mocks in the tests
+```elixir
+import Mox
+test "invokes add and mult" do
+  test_proc = self()
+
+  MockRegistry
+  |> expect(:check_active, fn x -> true end)
+  |> expect(:check_active,2, fn x ->  false end)
+
+  assert MockRegistry.lookup("a") == true
+  assert MockRegistry.lookup("a") == false
+  assert MockRegistry.lookup("a") == false
+end
+```
+
+One can define expectation on the Mock using expect.
+```
+expect(mock, name, n \\ 1, code)
+Defines that the name in mock with arity given by code will be invoked n times
+```
 
 
+For functionality similiar to a stub one can use
+
+```
+stub(mock, name, code)
+Defines that the name in mock with arity given by code can be invoked zero or many times
+```
 
 
