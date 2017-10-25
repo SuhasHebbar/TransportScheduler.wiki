@@ -291,7 +291,7 @@ end
 One can define expectation on the Mock using expect.
 ```
 expect(mock, name, n \\ 1, code)
-Defines that the name in mock with arity given by code will be invoked n times
+    Defines that the name in mock with arity given by code will be invoked n times
 ```
 
 
@@ -299,7 +299,7 @@ For functionality similiar to a stub one can use
 
 ```
 stub(mock, name, code)
-Defines that the name in mock with arity given by code can be invoked zero or many times
+    Defines that the name in mock with arity given by code can be invoked zero or many times
 ```
 
 
