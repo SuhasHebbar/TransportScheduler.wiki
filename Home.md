@@ -246,6 +246,30 @@ $ open bench/graphs/index.html
 It also offers functionality similar to the ExUnit `setup all/0` and `setup/0` for any operations to be run before the tests.
 for more information on the usage refer [https://github.com/alco/benchfella](https://github.com/alco/benchfella)
 
+Mox
+Mox is a library for defining concurrent mocks in Elixir. It follows the following principles.
+
+1. No ad-hoc mocks. You can only create mocks based on behaviours.
+2. No dynamic generation of modules during tests. Mocks are preferably defined in your test_helper.exs or in a setup_all block and not per test.
+3. Concurrency support. Tests using the same mock can still use async: true.
+4. Rely on pattern matching and function clauses for asserting on the input instead of complex expectation rules.
+
+Roughly speaking elixir behaviours can be said to analogous to java interfaces. Behaviours consists of function declarations without the implementation. They can be said to define a contract that any module implementing that behaviour should adhere to.
+
+For example
+
+```elixir
+defmodule TS.Registry do
+  @callback lookup_code( String.t() ) :: pid()
+  @callback check_active( map() ) :: boolean()
+end
+```
+
+To define a mock based on a behaviour say TS.Registry
+```elixir
+Mox.defmock(MockRegistry, for: TS.Registry)
+```
+
 
 
 
