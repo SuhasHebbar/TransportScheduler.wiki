@@ -302,4 +302,6 @@ stub(mock, name, code)
     Defines that the name in mock with arity given by code can be invoked zero or many times
 ```
 
+For a more detailed overview on the functionality of Mox refer to [https://hexdocs.pm/mox/Mox.html](https://hexdocs.pm/mox/Mox.html).
+
 
