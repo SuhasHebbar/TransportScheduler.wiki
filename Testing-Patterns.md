@@ -1,4 +1,4 @@
-The details of implementation has been covered in the wiki page for the usage of mocks via Mox, so the content below will mainly cover the methodology used for testing.
+The details of implementation has been covered in the wiki pages for the usage of mocks via Mox, so the content below will mainly cover the methodology used for testing.
 
 
 #### Unit Testing for a Station
@@ -20,3 +20,4 @@ Hence the general format of most of the unit tests can be expressed as follows.
 
 5. The test process then asserts that the expectation defined by the mocks have been fulfilled. This is done via message passing. When the mock's function has been called it sends a message to the test process, hence allowing to assert on it. In some cases we want ensure that the function is not called  in that case we assert that we do not receive a message from the mock.
 
+Note: Previously before Mox was available the tests were written with mocks made using GenServer or the :erlang.trace function to track message passing within processes. This introduced additional boilerplate code, hence the tests were rewritten to use Mox.
