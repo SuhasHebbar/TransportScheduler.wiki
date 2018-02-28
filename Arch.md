@@ -18,7 +18,7 @@ The application aims to implement an Itinerary planning application that can han
 2. The Station may receive a just initialised query, a partially computed itinerary or Completely computed (terminal) itinerary
 3. The Station forwards the query to a neighbouring station that has a valid connection after updating the query itinerary.
 4. Station receives partially computed itinerary and sends it to each of its neighbours with a valid connection updating the itinerary with the connection with the least cost.
-5. If a station receives a terminal query that is the query destination it is forwarded to the 
+5. If a station receives a terminal query (the station is the destination of the query) it is forwarded to the Query Collector.
 1. Station is also responsible for keeping its own state and responding to messages that manage the state.
 
  
