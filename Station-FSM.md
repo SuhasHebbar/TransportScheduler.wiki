@@ -62,6 +62,7 @@ On the trigger of the initialize event the FSM generates valid itineraries to be
 
 After the completion of the above tasks within intialize the FSM undergoes a transition back to the ready state.
   
+---
 
 ### Station State
 The state of the state machine would be represented by the following structures:
@@ -83,7 +84,13 @@ The above mentioned State of the Fsm needs to be set by the Station GenServer pr
 
 ### Query Format
 ```elixir
-query = %Util.Query{qid: "0300", src_station: 0, dst_station: 3, arrival_time: 0, end_time: 67_000}
+query = %Util.Query{
+          qid: "0300",
+          src_station: 1,
+          dst_station: 3,
+          arrival_time: 0,
+          end_time: 999_999
+        }
 ```
 The ```qid``` would be used to help identify a query uniquely. The ```src_station``` and the ```dst_station``` fields hold the source and destination station codes respectively. ```arrival_time``` holds the time of arrival of the traveller at the source station while ```end_time``` denotes the latest by which the traveller must reach the destination station.
 The query is forwarded to stations as a part of the itinerary.
@@ -93,4 +100,19 @@ The query is forwarded to stations as a part of the itinerary.
 preference = %util.Preference{day: 0, mode_of_transport: "bus"}
 ```
 the field ```day``` denotes the present day of travel of the itinerary and ```mode_of_transport``` gives the preference for a particular mode of transport (if nil then no preference).
+
+### Connection Format
+```elixir
+%Util.Connection{
+          vehicleID: "100",
+          src_station: 1,
+          mode_of_transport: "bus",
+          dst_station: 2,
+          dept_time: 25_000,
+          arrival_time: 35_000
+}
+```
+A Connection represents a link between any two stations via a means of transport denoted by ```mode_of_transport```. Here VehicleID uniquely identifies each vehicle in the transport network.```dept_time``` denotes the time of departure of the vehicle from source station ```src_station``` and ```arrival_time``` denotes the time of arrival of the vehicle at ```dst_station```.
+
+### Itinerary Format
 
