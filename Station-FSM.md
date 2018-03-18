@@ -1,6 +1,6 @@
 # Station FSM
 
-The functionality of a Station in the application is modelled as a Finite State Machine, with predefined states and transitions. The following following state diagram aims at laying out the FSM functionality of the Station.
+The functionality of a Station in the application is modelled as a Finite State Machine, with predefined states and transitions. The following state diagram aims at laying out the FSM functionality of the Station.
 
 ## FSM Structure
 We can visualize the FSM as follows:
@@ -11,11 +11,11 @@ We can visualize the FSM as follows:
 <pre>
 @startuml
 [*] -> start
-start -down-> ready : input_data(station_vars, registry, qc)
-ready -left-> ready : update(new_vars)
+start -down-> ready : input_data(station_data, dependency)
+ready -left-> ready : update(new_station_data)
 ready -down-> query_rcvd : query_input(itinerary)
-query_rcvd -> ready : check_query_status && query_status(station_vars, registry, itinerary) == :invalid | :collect
-query_rcvd -down-> query_init : check_query_status && query_status(station_vars, registry, itinerary) == :valid
+query_rcvd -> ready : check_query_status && query_status(station_data, dependency, itinerary) == :invalid | :collect
+query_rcvd -down-> query_init : check_query_status && query_status(station_data, dependency, itinerary) == :valid
 query_init -right-> ready : intialize
 @enduml
 </pre>
@@ -23,26 +23,26 @@ query_init -right-> ready : intialize
 
 An overview of the operations carried out in the FSM at each state is given below
 
-#### 1. Start  
+#### 1. _Start_  state
 * The Station FSM starts in the start state. The input_data event that provides the station state as the input triggers a transition to the next state ready and the station state is stored as FSM data (while this can also be modelled as a part of the input to all follwing FSM events it makes the implementation more clear cut to store obligatory event inputs as FSM data).
 
-#### 2. Ready  
+#### 2. _Ready_  state
 * The ready state signals that the FSM is ready to process queries.
 
 * On receiving an update query via the update event the Station State is updated in the FSM data.
 
 * On receiving an itinerary query (a query to generate an itinerary following the query constraints) a transition to the state query_rcvd is triggered and the itinerary is stored as a part of the FSM data.
 
-#### 3. Query_rcvd  
+#### 3. _Query_rcvd_  state
 * This state signals that an itinerary query is available to be processed.
 
-* On receiving a check_query_status event the query_status(station_vars, itinerary, dependency) function is invoked and depending on its return value the following state transitions occur.
+* On receiving a check_query_status event the query_status(station_data, itinerary, dependency) function is invoked and depending on its return value the following state transitions occur.
 
     * :invalid -> ready (the query being processed is of invalid format hence is discarded)
     * :collect -> ready (the query received is terminal hence is sent to the query collector and the FSM return to the ready state)
-    * :valid -> query_init (the query processed is of valid format hence can be processed further to generate valid itineraries to be sent to neighbouring stations)
+    * :valid -> process_query (the query processed is of valid format hence can be processed further to generate valid itineraries to be sent to neighbouring stations)
 
-#### 4. Query_init  
+#### 4. _Process_query_  state
 * This state signals that presently a valid query is available for processing.
 
 * On the trigger of the initialize event the FSM generates valid itineraries to be sent to its neighbours (via functions available in the Itinerary module) and then queries the registry via registry.lookup_code/1 to obtain the instance ids of each of the neighbours and uses the send_query/2 function of the Station module to forward the computed itineraries to their respective neighbours.
@@ -51,7 +51,7 @@ An overview of the operations carried out in the FSM at each state is given belo
   
 ---
 
-### Station State
+### Station Data Structure
 The state of the state machine would be represented by the following structures:
 
 1. Schedule of transport vehicles departing from the station in the format of (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport). For our case, src_station will be same with in a process representing a station, hence, can be ignored. All the variables are int type except for vehicleID and mode_of_transport. vehicleID and mode_of_transport are of string type.
